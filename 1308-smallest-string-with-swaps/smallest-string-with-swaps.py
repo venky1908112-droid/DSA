@@ -1,47 +1,45 @@
 from collections import defaultdict
+
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
         n = len(s)
+
         d = defaultdict(set)
+
         for x, y in pairs:
             d[x].add(y)
             d[y].add(x)
+
         gid = [0] * n
         group = 1
 
-        def dfs(key, gp):
-            if gid[key] != 0:
-                return 
-            gid[key] = gp
-            for v in d[key]:
+        def dfs(node, gp):
+            if gid[node] != 0:
+                return
+
+            gid[node] = gp
+
+            for v in d[node]:
                 dfs(v, gp)
-            
-        for key in d.keys():
-            if gid[key] != 0:
-                continue
-            dfs(key, group)
-            group += 1
-        
-        groups = defaultdict(set)
-        for i in range(n):
-            if gid[i] == 0:
-                continue
-            groups[gid[i]].add(i)
-        res = [""] * n
 
-        def solve(one_gp):
-            nw = sorted(list(one_gp))
-            temp = []
-            for v in one_gp:
-                temp.append(s[v])
-            temp.sort()
-            for t,i in zip(temp, nw):
-                res[i] = t
+        for node in d:
+            if gid[node] == 0:
+                dfs(node, group)
+                group += 1
 
-        for val in groups.values():
-            solve(val)
-        
+        groups = defaultdict(list)
+
         for i in range(n):
-            if res[i] == "":
-                res[i] = s[i]
+            if gid[i] != 0:
+                groups[gid[i]].append(i)
+
+        res = list(s)
+
+        for indices in groups.values():
+            chars = sorted(s[i] for i in indices)
+            indices.sort()
+
+            for i, ch in zip(indices, chars):
+                res[i] = ch
+
         return ''.join(res)
