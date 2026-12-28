@@ -15,19 +15,20 @@ class Solution:
                     return False
                 left -= 1
                 right += 1
+
             return True
 
         def solve(row):
+            if row == n:
+                res.append([''.join(r) for r in board])
+                return 
             for col in range(n):
-                if row == n:
-                    res.append([''.join(r) for r in board])
-                    return
                 if isvalid(row, col):
                     board[row][col] = 'Q'
                     solve(row + 1)
                     board[row][col] = '.'
 
 
-        solve(0)
 
+        solve(0)
         return res
