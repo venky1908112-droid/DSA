@@ -2,7 +2,7 @@ class Solution:
     def solveNQueens(self, n: int) -> list[list[str]]:
         board = [['.'] * n for _ in range(n)]
         res = []
-        
+
         def isvalid(row, col):
             left = col - 1
             right = col + 1
@@ -18,14 +18,16 @@ class Solution:
             return True
 
         def solve(row):
-            if row == n:
-                res.append([''.join(r) for r in board])
-                return
             for col in range(n):
+                if row == n:
+                    res.append([''.join(r) for r in board])
+                    return
                 if isvalid(row, col):
                     board[row][col] = 'Q'
                     solve(row + 1)
                     board[row][col] = '.'
 
-        solve(0) #row number
+
+        solve(0)
+
         return res
